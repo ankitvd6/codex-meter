@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-meter"
+version = "0.1.0"
+description = "Privacy-first local usage analytics for OpenAI Codex session logs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "Ankit Dwivedi" }
+]
+keywords = ["codex", "tokens", "usage", "analytics", "dashboard", "openai"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Environment :: Web Environment",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development",
+  "Topic :: System :: Monitoring",
+]
+
+[project.scripts]
+codex-meter = "codex_meter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["codex_meter*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
